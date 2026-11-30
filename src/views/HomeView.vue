@@ -10,6 +10,10 @@ const list1 = ref([
   { id: 3, name: '王五' },
 ])
 
+// ✅ 用 ref 才能被 v-model 双向绑定
+const username = ref('')
+const password = ref('')
+
 function changeFlag1() {
   flag.value = !flag.value
   count.value += 1
@@ -26,6 +30,14 @@ function changeFlag(text) {
   changeFlag1()
   changeFlag2(text)
 }
+
+// ✅ 不用 this，直接访问 ref
+function clickgetUsername() {
+  console.log('用户名：', username.value)
+  console.log('密码：', password.value)
+}
+
+
 </script>
 
 <template>
@@ -50,4 +62,14 @@ function changeFlag(text) {
   <button @click="changeFlag($event.target.textContent.trim())">
     {{ flag ? '隐藏' : '显示' }}
   </button>
+
+  <input type="text" v-model.lazy="username" placeholder="用户名" />
+  <input type="password" v-model.trim="password" placeholder="密码" />
+  <p>用户名：{{ username }}</p>
+  <p>密码：{{ password }}</p>
+  <button @click="clickgetUsername">登录</button>
+
+
+
+
 </template>
