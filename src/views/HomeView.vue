@@ -1,5 +1,8 @@
 <script setup>
 import { ref } from 'vue'
+// ✅ import 必须写在 <script setup> 里面
+import MyComponent1 from '@/components/MyComponent1.vue'
+import MyComponent2 from '@/components/MyComponent2.vue'
 
 const world = '世界'
 const count = ref(0)
@@ -37,7 +40,7 @@ function clickgetUsername() {
   console.log('密码：', password.value)
 }
 
-
+// ❌ 删掉 components: {} —— script setup 不需要注册组件
 </script>
 
 <template>
@@ -69,7 +72,7 @@ function clickgetUsername() {
   <p>密码：{{ password }}</p>
   <button @click="clickgetUsername">登录</button>
 
-
-
-
+  <!-- ✅ import 之后直接在模板里用，不用注册 -->
+  <MyComponent1 />
+  <MyComponent2 />
 </template>
