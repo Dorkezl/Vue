@@ -3,7 +3,9 @@ import { ref } from 'vue'
 // ✅ import 必须写在 <script setup> 里面
 import MyComponent1 from '@/components/MyComponent1.vue'
 import MyComponent2 from '@/components/MyComponent2.vue'
+import MyComponent3 from '@/components/MyComponent3.vue'
 
+const array1 = ref(['a', 'b', 'c'])
 const world = '世界'
 const count = ref(0)
 const flag = ref(false)
@@ -41,6 +43,12 @@ function clickgetUsername() {
 }
 
 // ❌ 删掉 components: {} —— script setup 不需要注册组件
+
+const array2 = ref([])
+function getList(list) {
+  array2.value = list
+  console.log('array2 现在是：', array2.value)
+}
 </script>
 
 <template>
@@ -75,4 +83,13 @@ function clickgetUsername() {
   <!-- ✅ import 之后直接在模板里用，不用注册 -->
   <MyComponent1 />
   <MyComponent2 />
+  <MyComponent3 :array1="array1" @send-list="getList" />
+
+  <hr />
+  <h2>来自子组件的数组</h2>
+  <p v-if="array2.length === 0">还没收到数据，点上面那个「把数组传给父组件」</p>
+  <ul v-else>
+    <li v-for="(item, index) in array2" :key="index">{{ item }}</li>
+  </ul>
+  <p>共 {{ array2.length }} 项</p>
 </template>
