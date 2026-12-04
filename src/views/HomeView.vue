@@ -49,6 +49,10 @@ function getList(list) {
   array2.value = list
   console.log('array2 现在是：', array2.value)
 }
+
+
+import MyComponent4 from '@/components/MyComponent4.vue'
+
 </script>
 
 <template>
@@ -92,4 +96,6 @@ function getList(list) {
     <li v-for="(item, index) in array2" :key="index">{{ item }}</li>
   </ul>
   <p>共 {{ array2.length }} 项</p>
+
+  <MyComponent4 />
 </template>
