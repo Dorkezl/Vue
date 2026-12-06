@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 // ✅ import 必须写在 <script setup> 里面
 import MyComponent1 from '@/components/MyComponent1.vue'
 import MyComponent2 from '@/components/MyComponent2.vue'
@@ -53,6 +53,37 @@ function getList(list) {
 
 import MyComponent4 from '@/components/MyComponent4.vue'
 
+
+import axios from 'axios'
+
+const baseURL = 'https://www.baidu.com'
+
+
+axios.get('https://jsonplaceholder.typicode.com/posts/1')
+  .then(res => {
+    console.log('GET 成功', res.status, res.data)
+  })
+  .catch(err => console.log('GET 失败', err.message))
+
+axios.post('https://jsonplaceholder.typicode.com/posts', {
+  title: 'hello',
+  body: 'world',
+  userId: 1,
+})
+  .then(res => {
+    console.log('POST 成功', res.status, res.data)   // 预期 201 + 带回 id:101
+  })
+  .catch(err => console.log('POST 失败', err.message))
+
+
+import api from '../api'
+onMounted(() => {
+    api.getBaidu()
+    .then(res => {
+        console.log(res)
+    })
+    .catch(err => console.log('百度请求失败：', err.message))
+})
 </script>
 
 <template>
@@ -98,4 +129,7 @@ import MyComponent4 from '@/components/MyComponent4.vue'
   <p>共 {{ array2.length }} 项</p>
 
   <MyComponent4 />
+
+
+
 </template>
